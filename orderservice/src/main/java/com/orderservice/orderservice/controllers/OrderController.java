@@ -1,5 +1,6 @@
 package com.orderservice.orderservice.controllers;
 
+import com.orderservice.orderservice.VO.ResponseTemplateVO;
 import com.orderservice.orderservice.models.Order;
 import com.orderservice.orderservice.services.OrderService;
 import java.util.List;
@@ -19,23 +20,29 @@ public class OrderController {
 
     @Autowired
     private OrderService orderService;
-    
-    
+
     @GetMapping("/")
-    public ResponseEntity<List<Order>> getAllOrders(){
+    public ResponseEntity<List<Order>> getAllOrders() {
         List<Order> orders = this.orderService.getAllOrders();
         return new ResponseEntity<>(orders, HttpStatus.OK);
     }
+
+//    @GetMapping("/{id}")
+//    public ResponseEntity<Order> getOrderById(@PathVariable Long id){
+//        Order order = this.orderService.getOrderById(id);
+//        return new ResponseEntity<>(order, HttpStatus.OK);
+//    }
     
-    @GetMapping("/{id}")
-    public ResponseEntity<Order> getOrderById(@PathVariable Long id){
-        Order order = this.orderService.getOrderById(id);
-        return new ResponseEntity<>(order, HttpStatus.OK);
-    }
-    
-     @PostMapping("/add")
-    public ResponseEntity<Order> addOrder(@RequestBody Order order){
+    @PostMapping("/add")
+    public ResponseEntity<Order> addOrder(@RequestBody Order order) {
         return new ResponseEntity<>(this.orderService.addOrder(order), HttpStatus.CREATED);
     }
     
+   @GetMapping("/{id}")
+   public ResponseEntity<ResponseTemplateVO> getOrderWithItemByOrderId( @PathVariable("id") Long orderId){
+       ResponseTemplateVO vo = this.
+               orderService.getOrderWithItemByOrderId(orderId);
+       
+       return new ResponseEntity<>(vo,HttpStatus.OK);
+   }
 }
